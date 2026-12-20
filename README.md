@@ -1,37 +1,23 @@
-# Dr. Kiran Bedi — Official Tribute & Leadership Portal
+# Dr. Kiran Bedi — Multi-Page Official Tribute & Leadership Portal
 
-A responsive, high-impact public leadership website for **Dr. Kiran Bedi** — India's first woman IPS officer, Ramon Magsaysay Awardee, 24th Lieutenant Governor of Puducherry, author of *Fearless Governance*, and founder of **Navjyoti India Foundation**, **India Vision Foundation**, and **Bharat Skills Exchange**.
+A **6-page responsive website** for **Dr. Kiran Bedi** — India's first woman IPS officer, Ramon Magsaysay Awardee, 24th Lieutenant Governor of Puducherry, author of *Fearless Governance*, and founder of **Navjyoti India Foundation**, **India Vision Foundation**, and **Bharat Skills Exchange**.
 
-Crafted in the visual layout and design system of **Politicia Demo 05**, populated with authentic photography, signatures, book covers, career milestones, and grassroots initiatives sourced from [kiranbedi.com](https://kiranbedi.com/).
+Crafted in the visual layout and design system of **Politicia Demo 05**, populated with authentic photography, signatures, book covers, family archives, 18 career milestones, and grassroots initiatives sourced from [kiranbedi.com](https://kiranbedi.com/).
 
-## Highlights & Sections
+## Live Website
+- **GitHub Pages:** https://growthlavya-code.github.io/kiran-bedi-official/
 
-1. **Floating Navigation Bar** — Rounded floating white navbar with dropdown menus, live site search modal, sticky scroll state, and mobile drawer.
-2. **Hero Banner** — Atmospheric pastel backdrop with giant semi-transparent `Kiran Bedi` display lettering, crossed Indian flags emblem, transparent studio portrait cutout, and Dr. Kiran Bedi's crimson handwritten signature.
-3. **Quote & 2026 Vision Highlight Cards** — Asymmetric 67/33 split featuring the overflowing 3D hardcover of *Fearless Governance* and the *Start-Up at 77 — Bharat Skills Exchange 2026* manifesto highlight.
-4. **Core Values & Governance Pillars** — 42/58 split pairing her Raj Nivas portrait with a 2×2 grid covering TEA Governance, Corrective Justice, Visionary Leadership, and Youth Skills.
-5. **About & Impact Counters** — Full-bleed deep navy photo-overlay biography with crimson drop-cap typography, animated counters (`150K+` lives touched, `50+` years of service), and horizontal progress bars.
-6. **Mission & Initiatives Carousel** — Interactive 3-column overlapping-card carousel covering Bharat Skills Exchange, Navjyoti India Foundation, India Vision Foundation, KBLL Fellowship, Tihar Ashram Reform, and Puducherry Governance.
-7. **Join Our Movement Banner** — 3-column inline signup bar with subtle rally silhouette background.
-8. **Upcoming Events & Sessions** — Asymmetric split with live ticking countdown timer and featured lectures (*1st Ratan Tata Memorial Lecture*, *Baatcheet-53*, *Women's Day Special*).
-9. **Infinite Marquee Ticker** — Bold navy typography separated by crimson stars.
-10. **Support Grassroots Change CTA** — Flanked line-art illustrations, foundation badges, and interactive Foundations & Centers modal.
-11. **Books, #MorningNutrition & Career Highlights** — Filterable 3-column publication grid with authentic covers (*Fearless Governance*, *It's Always Possible*, *I Dare!*, *As I See...*, *#MorningNutrition*).
-12. **India Architectural Skyline & Deep Navy Footer** — Custom Delhi/India Gate skyline silhouette flowing into the 3-column newsletter footer and white copyright strip.
+## Multi-Page Structure
+
+1. **`index.html` — Home:** Exact 12-section Politicia Demo 05 showcase featuring floating navbar, giant `Kiran Bedi` hero watermark + studio cutout + crimson signature, *Fearless Governance* & *2026 Bharat Skills Exchange* highlight cards, 2×2 Core Pillars, dark navy About & Impact counters, 6-slide Mission carousel, Movement sign-up bar, live Event countdown, scrolling marquee, Support Foundations CTA, filterable Insights grid, and India skyline footer.
+2. **`about.html` — About & Career Journey:** Full biography, authentic Family Legacy archive (parents, four sisters, Brij Bedi, Saina Bharucha), complete **18-stage era-filterable Career Timeline (1966–2026)**, and Awards / *BEDI* biopic honors.
+3. **`mission.html` — Mission & Foundations:** *Bharat Skills Exchange ("Start-Up at 77", June 2026)* showcase, *Navjyoti India Foundation* (Rohini, Bawana & Gurugram campuses), *India Vision Foundation* (56 Uday Park HQ), *KBLL 480-Hour Leadership Fellowship*, and the *TEA Governance Model*.
+4. **`events.html` — Events, Keynotes & Baatcheet:** Live countdown for upcoming *Book Reading Sessions*, full *1st Ratan Tata Memorial Lecture* spotlight (with PPTX deck link), *Women's Day Special*, and *Demonstrative Learning / Baatcheet* series.
+5. **`books.html` — Books & `#MorningNutrition`:** *Fearless Governance* national bestseller spotlight (6 language editions), filterable **9-book library** with authentic covers, and daily `#MorningNutrition` reflections.
+6. **`contact.html` — Contact, Centers & FAQ:** Official Delhi-NCR foundation addresses, Bharat Skills Exchange helpline, interactive inquiry/volunteer form, and FAQ accordion.
 
 ## Tech Stack
-
-- Semantic **HTML5**
-- Custom **Vanilla CSS** design system (`#E3042E` crimson, `#021460` royal navy, `Spline Sans` + `Geist` typography)
-- Zero-dependency **Vanilla JavaScript** (`IntersectionObserver`, responsive carousel, live countdown, live site search, modals)
-- Locally bundled high-resolution assets in `assets/images/`
-
-## Local Preview
-
-Open `index.html` directly in any browser or serve locally:
-
-```bash
-python3 -m http.server 8080
-```
-
-Then visit `http://localhost:8080`.
+- Semantic **HTML5** across 6 interlinked pages
+- Custom **Vanilla CSS** design system (`#E3042E` crimson, `#021460` royal navy, `Spline Sans` + `Geist`)
+- Zero-dependency **Vanilla JavaScript** (carousel, live countdown, era/category filters, FAQ accordion, cross-page site search)
+- Locally bundled authentic photography & book covers in `assets/images/`

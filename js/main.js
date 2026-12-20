@@ -1,181 +1,199 @@
 /* ==========================================================================
-   Dr. Kiran Bedi Official Website — Interactive Controller
-   Sticky Nav, Animated Counters, Mission Carousel, Countdown, Filters & Modals
+   Dr. Kiran Bedi Multi-Page Official Portal — Shared Interactive Controller
+   Sticky Nav, Counters, Carousel, Countdown, Page Filters, FAQ & Site Search
    ========================================================================== */
 
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     Authentic Career Milestones Dataset (Sourced from kiranbedi.com)
+     Authentic 18-Stage Career Milestones Dataset (Sourced from kiranbedi.com)
      ------------------------------------------------------------------------ */
   const CAREER_MILESTONES = [
     {
       year: '2026',
+      era: 'governance',
       role: 'Founder, Bharat Skills Exchange ("Start-Up at 77")',
-      desc: 'Launched on 9 June 2026 — a tech-powered ecosystem built on Trust, Transparency, and Technology connecting learners, training institutes, and employers.',
+      desc: 'Launched on 9 June 2026 — a tech-powered ecosystem built on Trust, Transparency, and Technology connecting learners, verified training institutes, and employers.',
       img: 'assets/images/hero-bse-banner.jpg'
     },
     {
       year: '2016–2021',
+      era: 'governance',
       role: '24th Lieutenant Governor of Puducherry',
       desc: 'Served from 29 May 2016 to 16 Feb 2021, pioneering the TEA (Trust, Empowerment, Accountability) model of transparent, citizen-first governance.',
       img: 'assets/images/career-lg-puducherry.jpg'
     },
     {
       year: '2007',
+      era: 'reform',
       role: 'DGP, Bureau of Police Research & Development (BPRD)',
       desc: 'Led national research and modernization initiatives for Indian police forces in her final posting in the Indian Police Service.',
       img: 'assets/images/career-dgp-bprd.jpg'
     },
     {
       year: '2005–2006',
+      era: 'reform',
       role: 'Director General, Home Guards',
       desc: 'Created the "Yellow Alert" rapid mobilization framework, training thousands of civil defence and Home Guard volunteers for crisis response.',
       img: 'assets/images/career-home-guards.jpg'
     },
     {
       year: '2003',
+      era: 'reform',
       role: 'First Woman UN Civilian Police Advisor',
       desc: 'Appointed to the United Nations Department of Peacekeeping Operations — the first woman ever to hold this prestigious global post.',
       img: 'assets/images/career-un-advisor.jpg'
     },
     {
       year: '1999',
+      era: 'reform',
       role: 'Joint Commissioner, Police Training College',
       desc: 'Introduced Vipassana meditation for the very first time in police officer training at the Police Training College.',
       img: 'assets/images/career-ptc-1999.jpg'
     },
     {
       year: '1999',
+      era: 'policing',
       role: 'Inspector General of Police, Chandigarh',
       desc: 'Her shortest and most talked-about posting as IGP Chandigarh, lasting 40 days of decisive policing reform.',
       img: 'assets/images/career-chandigarh.jpg'
     },
     {
       year: '1997–1998',
+      era: 'governance',
       role: 'Special Secretary to Lt. Governor of Delhi',
       desc: 'Set up an agile public grievance redressal system in the office of Delhi Lt. Governor Tejendra Khanna in record time.',
       img: 'assets/images/career-lg-delhi.jpg'
     },
     {
       year: '1993–1994',
+      era: 'reform',
       role: 'IG Prisons Tihar & Ramon Magsaysay Awardee',
       desc: 'Transformed Tihar Jail into "Tihar Ashram" through literacy, meditation, and reform, winning the 1994 Ramon Magsaysay Award and founding India Vision Foundation.',
       img: 'assets/images/career-tihar.jpg'
     },
     {
       year: '1990–1993',
+      era: 'policing',
       role: 'DIG Range, Mizoram',
       desc: 'Transferred to Mizoram as DIG Range, where she confronted rampant substance abuse through community-driven rehabilitation.',
       img: 'assets/images/career-mizoram.jpg'
     },
     {
       year: '1986',
+      era: 'reform',
       role: 'DCP North Delhi & Birth of Navjyoti',
       desc: 'Combated drug abuse in Yamuna Pushta slums through persuasive rehabilitation and community trust — launching Navjyoti.',
       img: 'assets/images/career-north-1986.jpg'
     },
     {
       year: '1986',
+      era: 'governance',
       role: 'Deputy Director, DGIC (Industrial Development)',
       desc: 'Served in a decisive non-police assignment monitoring national industrial relations and producing strategic intelligence reports.',
       img: 'assets/images/career-dgic-1986.jpg'
     },
     {
       year: '1983',
+      era: 'policing',
       role: 'Special Traffic Police, Goa',
       desc: 'Led specialized traffic discipline and public road safety administration during her posting in Goa.',
       img: 'assets/images/career-goa-1983.jpg'
     },
     {
       year: '1981–1982',
+      era: 'policing',
       role: 'DCP Traffic, Delhi (1982 Asian Games)',
       desc: 'Sole DCP Traffic for all of New Delhi, successfully orchestrating city-wide traffic management for the 1982 Asian Games with fearless rule-of-law enforcement.',
       img: 'assets/images/career-traffic-1981.jpg'
     },
     {
       year: '1980–1981',
+      era: 'policing',
       role: 'DCP West Delhi (Participative Policing)',
       desc: 'Pioneered participative community policing and joint citizen-police night patrolling to dramatically reduce crime.',
       img: 'assets/images/career-west-1980.jpg'
     },
     {
       year: '1979',
+      era: 'policing',
       role: 'ACP New Delhi & President\'s Gallantry Award',
       desc: 'Led policing in Chanakyapuri covering Parliament House and Rashtrapati Bhavan, earning the prestigious Gallantry Award for exceptional courage.',
       img: 'assets/images/career-ips-1979.jpg'
     },
     {
       year: '1972–1975',
+      era: 'policing',
       role: 'First Woman IPS Officer (Mt. Abu & ASP Chanakyapuri)',
       desc: 'Reported to National Police Academy, Mount Abu (1972) as the only woman in a batch of 80 before taking her first posting as ASP Chanakyapuri (1975).',
       img: 'assets/images/career-npa-1972.png'
     },
     {
       year: '1966',
+      era: 'policing',
       role: 'Asian Tennis Champion',
       desc: 'Trained by her father Parkash Peshawaria from age 9 alongside her sisters, rising to win national and Asian championship titles on the court.',
       img: 'assets/images/career-tennis-1966.jpg'
     }
   ];
 
-  /* Search Index across site content */
+  /* Multi-Page Search Index */
   const SEARCH_INDEX = [
+    {
+      title: 'About Dr. Kiran Bedi & Family Legacy',
+      category: 'Page • About',
+      text: 'Biography, IIT Delhi PhD, Parents & Sisters, Awards, Upcoming Movie BEDI, and all 18 Career Milestones.',
+      url: 'about.html'
+    },
+    {
+      title: 'Bharat Skills Exchange ("Start-Up at 77" — June 2026)',
+      category: 'Page • Mission',
+      text: 'Technology-powered social enterprise connecting learners, verified training institutes, employers, and sponsors.',
+      url: 'mission.html#bse'
+    },
+    {
+      title: 'Navjyoti India Foundation (Est. 1986)',
+      category: 'Page • Mission',
+      text: 'Drug de-addiction, child education, women empowerment, and rural centers in Rohini, Bawana & Gurugram.',
+      url: 'mission.html#foundations'
+    },
+    {
+      title: 'India Vision Foundation (Est. 1994)',
+      category: 'Page • Mission',
+      text: 'Founded with Ramon Magsaysay Award funds for prison reform and #SaveTheNextVictim rehabilitation.',
+      url: 'mission.html#foundations'
+    },
+    {
+      title: 'KBLL — Kiran Bedi Leadership Learnings Fellowship',
+      category: 'Page • Mission',
+      text: 'Free 480-hour grassroots experiential leadership fellowship for young graduates aged 21–30.',
+      url: 'mission.html#kbll'
+    },
+    {
+      title: '1st Ratan Tata Memorial Lecture & Baatcheet Events',
+      category: 'Page • Events',
+      text: 'Keynote at Center of Narendra Modi Studies, Baatcheet-53, Book Reading Sessions & Women\'s Day Special.',
+      url: 'events.html'
+    },
+    {
+      title: 'Fearless Governance, I Dare! & Books Library',
+      category: 'Page • Books',
+      text: 'All authored books, regional editions, free e-books, and #MorningNutrition daily insights.',
+      url: 'books.html'
+    },
+    {
+      title: 'Contact Office, Official Centers & Volunteer FAQ',
+      category: 'Page • Contact',
+      text: 'Send feedback, book speaking invitations, apply for KBLL, or view official Delhi-NCR center addresses.',
+      url: 'contact.html'
+    },
     ...CAREER_MILESTONES.map((m) => ({
       title: `${m.year}: ${m.role}`,
       category: 'Career Milestone',
       text: m.desc,
-      action: () => openModal('timelineModal')
-    })),
-    {
-      title: 'Fearless Governance (Book)',
-      category: 'Publication',
-      text: 'Five years of people-first governance in Puducherry. Available in English, Hindi, Tamil, Malayalam, Marathi & Punjabi.',
-      action: () => jumpToFilter('books')
-    },
-    {
-      title: "It's Always Possible (Book)",
-      category: 'Publication',
-      text: 'Reforming Tihar Jail into Tihar Ashram — Ramon Magsaysay Award legacy.',
-      action: () => jumpToFilter('books')
-    },
-    {
-      title: 'I Dare! & As I See... (Books)',
-      category: 'Publication',
-      text: 'Biography and essays on fearless policing, UN peacekeeping, and leadership.',
-      action: () => jumpToFilter('books')
-    },
-    {
-      title: 'Navjyoti India Foundation (Est. 1986)',
-      category: 'Foundation',
-      text: 'Drug de-addiction, child education, women empowerment, and rural centers in Rohini, Bawana & Gurugram.',
-      action: () => openModal('supportModal')
-    },
-    {
-      title: 'India Vision Foundation (Est. 1994)',
-      category: 'Foundation',
-      text: 'Prison reform and rehabilitation for inmates and their children (#SaveTheNextVictim). 56 Uday Park, New Delhi.',
-      action: () => openModal('supportModal')
-    },
-    {
-      title: 'KBLL — Kiran Bedi Leadership Learnings',
-      category: 'Fellowship',
-      text: 'Free 480-hour grassroots experiential leadership fellowship for young graduates aged 21–30.',
-      action: () => scrollToSection('#mission')
-    },
-    {
-      title: '1st Ratan Tata Memorial Lecture',
-      category: 'Keynote Event',
-      text: 'Inaugural lecture at Center of Narendra Modi Studies, New Delhi on ethical leadership and legacy.',
-      action: () => scrollToSection('#events')
-    },
-    {
-      title: '#MorningNutrition Daily Insights',
-      category: 'Daily Reflection',
-      text: 'Daily inspirational messages on clarity of purpose, preparation, Bhagavad Gita, and resilience.',
-      action: () => jumpToFilter('morning')
-    }
+      url: 'about.html#timeline'
+    }))
   ];
 
   /* ------------------------------------------------------------------------
@@ -186,12 +204,8 @@
 
   function handleScroll() {
     const y = window.scrollY;
-    if (siteHeader) {
-      siteHeader.classList.toggle('is-sticky', y > 40);
-    }
-    if (backToTop) {
-      backToTop.classList.toggle('visible', y > 420);
-    }
+    if (siteHeader) siteHeader.classList.toggle('is-sticky', y > 40);
+    if (backToTop) backToTop.classList.toggle('visible', y > 420);
   }
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
@@ -205,6 +219,7 @@
   const mobileCloseBtn = document.getElementById('mobileMenuClose');
 
   function setDrawer(open) {
+    if (!mobileDrawer || !mobileOverlay) return;
     mobileDrawer.classList.toggle('open', open);
     mobileOverlay.classList.toggle('open', open);
     document.body.style.overflow = open ? 'hidden' : '';
@@ -229,9 +244,8 @@
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
-
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
   const countersRow = document.getElementById('countersRow');
@@ -242,7 +256,6 @@
       (entries) => {
         if (entries[0].isIntersecting && !countersStarted) {
           countersStarted = true;
-          // Animate numbers
           countersRow.querySelectorAll('.counter-num').forEach((numEl) => {
             const target = parseInt(numEl.dataset.target, 10);
             const suffix = numEl.dataset.suffix || '';
@@ -252,27 +265,25 @@
             function tick(now) {
               const progress = Math.min((now - start) / duration, 1);
               const eased = 1 - Math.pow(1 - progress, 3);
-              const val = Math.round(target * eased);
-              numEl.textContent = `${val}${suffix}`;
+              numEl.textContent = `${Math.round(target * eased)}${suffix}`;
               if (progress < 1) requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
           });
 
-          // Animate progress bars
           countersRow.querySelectorAll('.progress-fill').forEach((bar) => {
             bar.style.width = bar.dataset.width || '85%';
           });
           counterObserver.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     counterObserver.observe(countersRow);
   }
 
   /* ------------------------------------------------------------------------
-     4. Mission / Initiatives Carousel (Responsive 3 / 2 / 1 Cards)
+     4. Mission Carousel (Home Page)
      ------------------------------------------------------------------------ */
   const track = document.getElementById('missionTrack');
   const prevBtn = document.getElementById('carouselPrev');
@@ -294,6 +305,7 @@
     }
 
     function renderDots() {
+      if (!dotsWrap) return;
       const steps = getMaxIndex() + 1;
       dotsWrap.innerHTML = '';
       for (let i = 0; i < steps; i++) {
@@ -313,8 +325,7 @@
       const maxIdx = getMaxIndex();
       if (currentIndex > maxIdx) currentIndex = maxIdx;
       const cardWidth = cards[0].getBoundingClientRect().width;
-      const gap = 28;
-      track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+      track.style.transform = `translateX(-${currentIndex * (cardWidth + 28)}px)`;
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex >= maxIdx;
       renderDots();
@@ -339,7 +350,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Live Countdown Timer for Featured Event
+     5. Live Countdown Timer (Home & Events Pages)
      ------------------------------------------------------------------------ */
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
@@ -347,73 +358,55 @@
   const cdSecs = document.getElementById('cdSecs');
 
   if (cdDays && cdHours && cdMins && cdSecs) {
-    // Target: Next upcoming Saturday 18:00 IST (at least 5 days ahead for vivid display)
-    const now = new Date();
-    const targetDate = new Date(now.getTime() + (8 * 86400 + 14 * 3600 + 32 * 60 + 45) * 1000);
-
+    const targetDate = new Date(Date.now() + (8 * 86400 + 14 * 3600 + 32 * 60 + 45) * 1000);
     function updateCountdown() {
       const diff = Math.max(0, targetDate.getTime() - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      cdDays.textContent = String(days).padStart(2, '0');
-      cdHours.textContent = String(hours).padStart(2, '0');
-      cdMins.textContent = String(mins).padStart(2, '0');
-      cdSecs.textContent = String(secs).padStart(2, '0');
+      cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      cdHours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      cdMins.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      cdSecs.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
   }
 
   /* ------------------------------------------------------------------------
-     6. Insights, Books & #MorningNutrition Filter Tabs
+     6. Full 18-Stage Career Timeline Renderer (About Page & Home Modal)
      ------------------------------------------------------------------------ */
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const insightCards = document.querySelectorAll('#insightsGrid .insight-card');
+  const careerPageGrid = document.getElementById('careerPageGrid');
+  if (careerPageGrid) {
+    careerPageGrid.innerHTML = CAREER_MILESTONES.map(
+      (m) => `
+      <article class="career-card" data-era="${m.era}">
+        <div class="career-card-img-wrap">
+          <img src="${m.img}" alt="${m.role}" class="career-card-img" />
+          <span class="career-card-year">${m.year}</span>
+        </div>
+        <div class="career-card-body">
+          <h3>${m.role}</h3>
+          <p>${m.desc}</p>
+        </div>
+      </article>`
+    ).join('');
 
-  function applyFilter(filter) {
-    tabBtns.forEach((btn) => {
-      const isMatch = btn.dataset.filter === filter;
-      btn.classList.toggle('active', isMatch);
-      btn.setAttribute('aria-selected', String(isMatch));
-    });
-
-    insightCards.forEach((card) => {
-      const isVisible =
-        filter === 'all'
-          ? card.dataset.featured === 'true'
-          : card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !isVisible);
-      if (isVisible) card.classList.add('in-view');
+    const eraBtns = document.querySelectorAll('[data-era-filter]');
+    const eraCards = careerPageGrid.querySelectorAll('.career-card');
+    eraBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const era = btn.dataset.eraFilter;
+        eraBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        eraCards.forEach((card) => {
+          const show = era === 'all' || card.dataset.era === era;
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
     });
   }
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
-  });
-
-  function jumpToFilter(filter) {
-    applyFilter(filter);
-    scrollToSection('#insights');
-  }
-
-  document.querySelectorAll('[data-filter-jump]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      jumpToFilter(link.dataset.filterJump);
-    });
-  });
-
-  function scrollToSection(selector) {
-    const el = document.querySelector(selector);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Modals Controller (Timeline, Support, Contact, Search)
-     ------------------------------------------------------------------------ */
   const timelineGrid = document.getElementById('timelineGrid');
   if (timelineGrid) {
     timelineGrid.innerHTML = CAREER_MILESTONES.map(
@@ -429,6 +422,51 @@
     ).join('');
   }
 
+  /* ------------------------------------------------------------------------
+     7. Filterable Grids (Insights on Home, Books Library on books.html)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('[data-filter-group]').forEach((groupEl) => {
+    const targetId = groupEl.dataset.filterGroup;
+    const container = document.getElementById(targetId);
+    if (!container) return;
+    const btns = groupEl.querySelectorAll('.tab-btn');
+    const items = container.querySelectorAll('[data-category]');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        items.forEach((item) => {
+          const isFeaturedMode = groupEl.dataset.featuredDefault === 'true' && filter === 'all';
+          const visible = isFeaturedMode
+            ? item.dataset.featured === 'true'
+            : filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('is-hidden', !visible);
+          if (visible) item.classList.add('in-view');
+        });
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. FAQ Accordion (Contact Page)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('.faq-question').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach((other) => other.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     9. Modals & Multi-Page Search
+     ------------------------------------------------------------------------ */
   function openModal(id) {
     const modal = document.getElementById(id);
     if (!modal) return;
@@ -475,11 +513,8 @@
   });
 
   const openSearchBtn = document.getElementById('openSearchBtn');
-  if (openSearchBtn) {
-    openSearchBtn.addEventListener('click', () => openModal('searchModal'));
-  }
+  if (openSearchBtn) openSearchBtn.addEventListener('click', () => openModal('searchModal'));
 
-  /* Live Site Search */
   const searchInput = document.getElementById('siteSearchInput');
   const searchResultsList = document.getElementById('searchResultsList');
 
@@ -493,35 +528,28 @@
             item.text.toLowerCase().includes(q) ||
             item.category.toLowerCase().includes(q)
         )
-      : SEARCH_INDEX.slice(0, 5);
+      : SEARCH_INDEX.slice(0, 6);
 
     if (!matches.length) {
       searchResultsList.innerHTML =
-        '<p style="color:#666;padding:10px 0;">No matching milestones, books, or initiatives found.</p>';
+        '<p style="color:#666;padding:10px 0;">No matching pages, books, or milestones found.</p>';
       return;
     }
 
-    searchResultsList.innerHTML = '';
-    matches.slice(0, 7).forEach((item) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'search-result-item';
-      btn.style.width = '100%';
-      btn.style.textAlign = 'left';
-      btn.innerHTML = `
+    searchResultsList.innerHTML = matches
+      .slice(0, 7)
+      .map(
+        (item) => `
+      <a href="${item.url}" class="search-result-item">
         <div>
           <span class="search-result-cat">${item.category}</span>
           <div style="font-weight:700;color:#021460;font-family:'Spline Sans',sans-serif;">${item.title}</div>
           <div style="font-size:13.5px;color:#666;margin-top:2px;">${item.text}</div>
         </div>
         <span style="color:#E3042E;font-weight:700;">&rarr;</span>
-      `;
-      btn.addEventListener('click', () => {
-        closeAllModals();
-        item.action();
-      });
-      searchResultsList.appendChild(btn);
-    });
+      </a>`
+      )
+      .join('');
   }
 
   if (searchInput) {
@@ -529,7 +557,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Forms & Toast Feedback
+     10. Forms & Toast Feedback
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -539,18 +567,15 @@
     toastEl.textContent = message;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3800);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4000);
   }
 
   const movementForm = document.getElementById('movementForm');
   if (movementForm) {
     movementForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('movementEmail').value.trim();
-      if (email) {
-        movementForm.reset();
-        showToast('Thank you for joining Dr. Kiran Bedi\'s movement! Updates will be sent to your inbox.');
-      }
+      movementForm.reset();
+      showToast('Thank you for joining Dr. Kiran Bedi\'s movement! Updates will be sent to your inbox.');
     });
   }
 
@@ -558,11 +583,8 @@
   if (footerNewsletterForm) {
     footerNewsletterForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('footerEmail').value.trim();
-      if (email) {
-        footerNewsletterForm.reset();
-        showToast('Subscribed! Daily #MorningNutrition & event alerts enabled.');
-      }
+      footerNewsletterForm.reset();
+      showToast('Subscribed! Daily #MorningNutrition & event alerts enabled.');
     });
   }
 
@@ -572,7 +594,7 @@
       e.preventDefault();
       contactForm.reset();
       closeAllModals();
-      showToast('Your message has been recorded. Thank you for reaching out!');
+      showToast('Thank you! Your message has been received by Dr. Kiran Bedi\'s office.');
     });
   }
 })();
